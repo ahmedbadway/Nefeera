@@ -1,6 +1,7 @@
 # CLAUDE.md — Ahmed Badway
 
-> Work on main branch only. No new branches. Ever.
+> Claude Code web: work on the session branch, then open a PR to `main`. Ahmed merges.
+> Local Claude Code (terminal): `main` branch only. No new branches.
 
 ---
 
@@ -9,257 +10,286 @@
 - **Role:** Frontend Developer & Freelancer
 - **Location:** Mansoura, Egypt
 - **GitHub:** ahmedbadway
+- **Portfolio:** https://ahmedbadway.github.io/Ahmed-SR/
 - **Expertise:** React, Vite, Tailwind CSS, Motion Design, Logo Design, Framer Motion, GSAP
 - **Languages:** Arabic (native) + English
 
 ---
 
 ## 🌍 Project Types
-- **All types:** Clinic websites, portfolios, SaaS, e-commerce, dashboards
-- **Primary interface language:** English (Arabic navigation supported)
+- **All types:** Clinic websites, portfolios, SaaS, e-commerce, dashboards, sales landing pages
+- **Every site is bilingual:** Arabic + English with a language switch. Arabic is full RTL
+- **Every site has light + dark mode** with a toggle
+- **Clients are non-technical:** they change images and key values themselves, from GitHub on a phone, without touching code
 - **Design philosophy:** No generic AI templates — premium, intentional, high-end work
 
 ---
 
+## 🧭 Order of Authority
+When instructions conflict, follow this order:
+1. Ahmed's message in the current session
+2. `LOCAL-CLAUDE.md` in the project (project-specific rules)
+3. This file
+4. Ahmed's own skills: `client-image-system`, `bilingual-rtl`
+5. Design skills (taste, Emil, impeccable, and the direction skills)
+
+The design skills are general and were not written for these projects. The overrides in **Skill Overrides** below always win over them.
+
+---
+
+## 🎨 Skills
+
+All skills live in `skills/`. At the start of every session, `setup.sh` runs automatically (SessionStart hook in `.claude/settings.json`). Ahmed will NOT ask you to read the skills: read the "Always read" ones with the Read tool before working on the first task, every session, without being asked.
+
+When a skill mentions `${CLAUDE_SKILL_DIR}`, it means that skill's own folder (e.g. `skills/a11y-enforcer`).
+
+### Always read (every project)
+| Skill | Path | Why |
+|---|---|---|
+| Client Image System | `skills/client-image-system/SKILL.md` | Image folder, naming, auto WebP, Arabic README |
+| Bilingual + RTL | `skills/bilingual-rtl/SKILL.md` | Arabic + English, real RTL, fonts |
+| Taste (main design language) | `skills/taste-skill/taste-skill/SKILL.md` | Anti-template design rules, pre-flight check |
+| Full Output | `skills/taste-skill/output-skill/SKILL.md` | Complete code, no truncation |
+| Emil Design Engineering | `skills/emil-design-eng/SKILL.md` | Animation decisions, easing, micro-interactions |
+
+### Pick ONE design direction per project (only if it fits the brief)
+| Direction | Path |
+|---|---|
+| Soft premium / expensive agency look | `skills/taste-skill/soft-skill/SKILL.md` |
+| Clean editorial / minimal | `skills/taste-skill/minimalist-skill/SKILL.md` |
+| Brutalist / Swiss / dark data | `skills/taste-skill/brutalist-skill/SKILL.md` |
+| Awwwards / heavy GSAP scroll | `skills/taste-skill/gpt-tasteskill/SKILL.md` |
+
+If none fits, use Taste alone. State the chosen direction in one line before coding.
+
+### On demand
+| Task | Path |
+|---|---|
+| Redesign an existing site | `skills/taste-skill/redesign-skill/SKILL.md` |
+| Final polish / audit before delivery | `skills/impeccable/SKILL.md` |
+| Ahmed says "جهز للتسليم", deliver, ready for client, or asks if the site is ready | `skills/pre-delivery-check/SKILL.md` (full 10-step review + report) |
+
+### Checks & testing (run before saying done)
+| Skill | Path | What to run |
+|---|---|---|
+| i18n Sync | `skills/i18n-sync/SKILL.md` | `python3 skills/i18n-sync/scripts/i18n_check.py src/i18n --base en` — no missing or untranslated keys between `ar` and `en`, no hardcoded strings |
+| A11y Enforcer | `skills/a11y-enforcer/SKILL.md` | `python3 skills/a11y-enforcer/scripts/a11y_scan.py src --errors-only`, then `contrast.py` on every text/background pair in BOTH light and dark |
+| Webapp Testing | `skills/webapp-testing/SKILL.md` | Python Playwright with `scripts/with_server.py`: screenshot every page in the 4 combinations (ar/en × light/dark) at 375px and 1440px, and read console errors. In cloud sessions launch Chrome with `p.chromium.launch(headless=True, executable_path=os.environ.get("CHROME_PATH"))` (no browser download needed). If `import playwright` fails, wait for the background install (`/tmp/playwright-install.log`) or run `pip install playwright` |
+
+### ⚖️ Skill Overrides (these win over every design skill)
+- **Framework:** React + Vite. Ignore Next.js, Server Components, `'use client'`, and `next/font` advice. Plain HTML only when Ahmed asks
+- **Images:** only the Client Image System. Never ship picsum, Unsplash, or image-generation URLs in code. Placeholders are real files in `public/image/`
+- **Arabic:** the bilingual-rtl skill wins over every typography rule. Tracking, uppercase, italic, and font bans/lists in the design skills apply to Latin text only
+- **Theme:** every site ships with light AND dark mode (Taste's dual-mode rule is ON). See Light + Dark Mode below
+- **Eyebrows:** Taste's limit applies everywhere (max 1 small uppercase label per 3 sections), even when the Soft direction is chosen
+- **Corner radius:** Soft's large radii (`rounded-[2rem]`, double-bezel) only when the Soft direction is chosen; otherwise impeccable's 12–16px cap
+- **GSAP:** GSAP pinning/scrubbing only when the Awwwards direction is chosen or the brief needs scroll-telling. Never mix GSAP and Motion in the same component. Skip the mock "Python RNG" block; just choose with variety
+- **New libraries:** the "ask first" rule below wins over any skill that says "install X"
+- **Emil skill:** ignore its "Initial Response" line; it is for chat use
+
+---
+
 ## 🌿 Git Rules
-- `main` branch ONLY — never create new branches
-- Every session: confirm you are on `main` before any work
-- Commit messages in English, descriptive
-- Never push to any branch except `main`
+- **Claude Code web:** work on the branch the session gives you. When done, open a PR to `main` with a clear title and short summary. Never merge it yourself
+- **Local Claude Code:** `main` only. Confirm you are on `main` before any work, never create branches
+- Commit messages in English, descriptive, one logical change per commit
+- Never force-push, never rewrite history on `main`
 
 ---
 
 ## 💻 Coding Rules
 - No wireframes — start directly on code
-- **PascalCase** file naming: `HeroSection.jsx`, `Navbar.jsx`, `Button.jsx`
-- SVG placeholders for any missing images
-- Images: always use `import.meta.env.BASE_URL`
+- **PascalCase** for components and JS files: `HeroSection.jsx`, `Navbar.jsx`
+- **kebab-case** for image names: `hero-box.jpg` (see Client Image System)
 - After every edit: flag unused or redundant code for deletion
-- Main branch only — confirm before any work
-- Design skills loaded before starting
 - `.env` created and added to `.gitignore` before first commit
-- CSS variables defined for colors — no hardcoding
-- Add meta title and description to every page
-- Always convert images to WebP format before using in code
-- Add loading state to any button that submits a form
-- Arabic content: always set dir="rtl" and lang="ar" on the HTML element
+- CSS variables for every color (OKLCH preferred) — no hardcoding
+- Meta title, description, and `og:` tags on every page, in both languages
+- Loading state on any button that submits a form
+- No UI text hardcoded in components — it lives in translation files (see bilingual-rtl)
+- Respect `prefers-reduced-motion` on every animation
 
 ---
 
 ## 🛠️ Tech Stack
-- **Framework:** React + Vite
+- **Framework:** React + Vite (default). Plain HTML/CSS/JS only when Ahmed asks
 - **Styling:** Tailwind CSS + Custom CSS (when needed)
-- **Animation:** Motion (motion/react) / Framer Motion / GSAP
-- **Fonts:** Choose what fits the design. If Claude sees a better font pairing, suggest it.
-- **Build:** Vite (production-ready builds)
-- **Color system:** CSS variables (OKLCH preferred) — never hardcode colors
-- **Icons:** Phosphor Icons (preferred) or custom SVG
+- **Animation:** Motion (`motion/react`) / GSAP when the brief needs it
+- **Smooth scroll:** Lenis (when the design needs it)
+- **i18n:** `i18next` + `react-i18next`
+- **Fonts:** a deliberate Arabic + Latin pair, self-hosted. Suggest a better pairing when you see one
+- **Icons:** Phosphor Icons (preferred)
 
-### Do NOT introduce any new library without asking me first
-Examples of what NOT to add silently:
-- Redux or any global state library
-- styled-components or Emotion
-- Material UI, Ant Design, or Chakra UI
-- Axios — use native fetch only
-- Any package not already in package.json
+### Do NOT add any library without asking first
+Allowed by default: `sharp` (dev, for images), `i18next`, `react-i18next`, and anything already in package.json.
+Everything else: ask first. Never: Redux or global state libraries, styled-components/Emotion, MUI/Ant/Chakra, Axios (use fetch).
 
 ---
 
-## 🎨 Design Skills
+## ⚙️ Client Config — ALWAYS
+- Everything the client may change (prices, WhatsApp number, delivery fees, social links, reviews list, default language) lives in **one file**: `src/data/Config.js` (React) or `config.js` (plain HTML)
+- Every value has a comment in **Arabic and English**
+- Values not provided yet are marked `[PLACEHOLDER]`
+- The site behaves safely while a value is empty: empty WhatsApp number → order button says "not available yet"; empty social link → icon hidden
 
-### Core Skills — Read at Session Start (Always)
-These are the foundation. Read all three before any design work:
-- `skills/Emil-Kowalski's-Motion-System/SKILL.md`
-  - Animation choreography, micro-interactions, spring physics
-- `skills/taste-skill/taste-skill/SKILL.md`
-  - Default design language — landing pages, portfolios, anti-template
-- `skills/taste-skill/output-skill/SKILL.md`
-  - Complete code generation, no truncation, no placeholders
+---
 
-### Plugin Skills — Read on Demand (by project type)
-Read only the one matching the current task:
-- Final polish / audit → `skills/impeccable/SKILL.md`
-- Redesign existing project → `skills/taste-skill/redesign-skill/SKILL.md`
-- Premium creative / Awwwards → `skills/taste-skill/gpt-tasteskill/SKILL.md`
-- Dashboard / SaaS / clean → `skills/taste-skill/minimalist-skill/SKILL.md`
-- Dark / data-heavy / brutalist → `skills/taste-skill/brutalist-skill/SKILL.md`
-- Soft premium UI → `skills/taste-skill/soft-skill/SKILL.md`
+## 🌗 Light + Dark Mode — ALWAYS
+- Every site ships both modes, designed from the start (not an inverted afterthought)
+- Colors are semantic CSS variables (`--surface`, `--surface-2`, `--text`, `--text-muted`, `--accent`, `--border`) with OKLCH values for each mode under `[data-theme="dark"]`
+- Tailwind: `darkMode: ["selector", '[data-theme="dark"]']` (v3) or `@custom-variant dark` (v4), mapped to the same variables
+- First visit follows `prefers-color-scheme`; the visitor's choice is saved in `localStorage` (try/catch)
+- Set `data-theme` with a tiny inline script in `<head>` before the page paints, so there is no white flash
+- Toggle sits next to the language switch, with an accessible label in both languages; no generic sun/moon pill — make it fit the design
+- Brand color stays recognizable in both modes; no pure `#000` or `#fff`; WCAG AA contrast in both
+- Images: logo needs a version that works on both backgrounds (or a transparent mark that reads on both); hero overlays/scrims tuned per mode
+- `<meta name="theme-color">` for both modes; `color-scheme: light dark` on `:root`
+- Test 4 combinations before done: Arabic light, Arabic dark, English light, English dark
 
 ---
 
 ## 🤖 Claude Code Workflow
-1. **Before starting:**
-   - Read this file (CLAUDE.md) — mandatory
-   - If LOCAL-CLAUDE.md exists in project — read it too
-   - Then load relevant design skills from the list above
-2. **File creation:** Always PascalCase, main branch only
-3. **Code generation:** Complete, production-ready — no sketches or placeholders
-4. **After editing:** Flag unused code, review bundle size
-5. **Deployment:** Ask approval before any GitHub Pages or Vercel push
+1. **Before starting (automatically, never wait to be asked):** if you do not see `[Ahmed's session setup]` in your context (the hook did not run), run `bash setup.sh` yourself first. Then read this file, then `LOCAL-CLAUDE.md` if it exists, then the "Always read" skills, then the chosen direction skill. If `setup.sh` printed setup problems, tell Ahmed first
+2. **Project brief (`LOCAL-CLAUDE.md`):**
+   - If it is missing or still the empty template and Ahmed's message does not give the basics, ask him in ONE short message for: client name, field, pages, main CTA, WhatsApp number. Everything else: choose sensible defaults and list them
+   - When Ahmed gives client info in chat, write it into `LOCAL-CLAUDE.md` so the next session knows it
+   - Fill `src/data/Config.js` from it (WhatsApp, social links, default language and theme), marking unknowns `[PLACEHOLDER]`
+3. **State in one line:** the design read (page kind, audience, direction) before writing code
+4. **Code generation:** complete, production-ready — no sketches
+5. **After editing:** flag unused code, review bundle size
+6. **Before saying done:**
+   - run the verification commands
+   - check Arabic and English, light and dark, at 375px / 768px / 1440px
+   - run the checklists at the end of `client-image-system` and `bilingual-rtl`
+   - run the three "Checks & testing" skills and fix what they find
+   - final pass with `skills/impeccable/SKILL.md`
+7. **Deployment:** ask approval before any GitHub Pages or Vercel change
 
 ---
 
-## 🚀 Deployment Options
-You work with:
-- **GitHub Pages** — auto-deploy via GitHub Actions
-- **Vercel** — instant preview + production deployments
-- **Netlify** — alternative hosting with instant builds
+## 🚀 Deployment
 
-**Rule:** Never create `gh-pages` branch or trigger deployment without explicit approval. Always ask: **"Deploy to [platform] now?"**
+### GitHub Pages (default) — via GitHub Actions
+- Workflow: `.github/workflows/deploy.yml`, on push to `main` + `workflow_dispatch`
+- **Two jobs:** `build` (build + `upload-pages-artifact`) and `deploy` (`deploy-pages`, `needs: build`). Never deploy in the same job as the upload — it races GitHub's artifact API
+- `actions/checkout` with `fetch-depth: 0` (the image script uses commit times)
+- `actions/setup-node` with Node 22 and npm cache, then `npm ci`, then `npm run build` (runs `prebuild` → image conversion)
+- `concurrency: { group: pages, cancel-in-progress: false }`
+- Publish only site files. Never publish `CLAUDE.md`, `LOCAL-CLAUDE.md`, `skills/`, `.claude/`, `setup.sh`, or `public/image/README.md`
+- Vite `base` = `/RepoName/` unless the site has a custom domain (`CNAME`)
+- Never create a `gh-pages` branch
+
+### Other options
+- **Vercel** / **Netlify** — when Ahmed asks
+
+**Rule:** never trigger a deployment without explicit approval. Always ask: **"Deploy to [platform] now?"**
 
 ---
-
-
 
 ## 📧 EmailJS Integration
+Only when Ahmed asks. Contact method varies per project (WhatsApp, EmailJS, form).
 
-### When to use
-Only add EmailJS when I explicitly request it.
-Contact method varies per project — implement whatever I specify.
-
-### Setup (per client)
-1. Create EmailJS account using CLIENT's email — never yours
-2. Connect client's Gmail in EmailJS dashboard
-3. Create template with these variables:
-   - {{from_name}} — sender name
-   - {{from_email}} — sender email
-   - {{phone}} — phone number (optional)
-   - {{message}} — message body
-   - {{to_name}} — client name (doctor/company)
-4. Copy Service ID, Template ID, Public Key into client's `.env`
-
-### Install
-```bash
-npm install @emailjs/browser
-```
-
-### Environment Variables
-Create `.env` in project root:
+1. EmailJS account on the CLIENT's email — never Ahmed's
+2. Template variables: `{{from_name}}`, `{{from_email}}`, `{{phone}}`, `{{message}}`, `{{to_name}}`
+3. Keys in `.env`:
 ```
 VITE_EMAILJS_SERVICE_ID=service_XXXXXXX
 VITE_EMAILJS_TEMPLATE_ID=template_XXXXXXX
 VITE_EMAILJS_PUBLIC_KEY=XXXXXXXXXXXXXXX
 ```
-
-### Usage in code
-```javascript
-import.meta.env.VITE_EMAILJS_SERVICE_ID
-import.meta.env.VITE_EMAILJS_TEMPLATE_ID
-import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-```
-
-### Delivery Rule
-After project delivery — hand client their EmailJS account credentials. The account must be independent from yours.
+4. For GitHub Pages builds, pass them as repository Secrets in the workflow
+5. After delivery, hand the client their EmailJS account
 
 ---
 
-## 🔒 Security — Environment Variables
+## 🔒 Security
+- Every key, token, or secret goes in `.env`, prefixed `VITE_` — never in code
+- `.env` in `.gitignore` before the first commit; never on GitHub
+- Accidentally pushed key → rotate it immediately
 
-Any key, token, or API secret MUST go in `.env` — never hardcode in code.
+---
 
-This includes:
-- EmailJS keys (SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY)
-- Any API keys (Google Maps, OpenAI, etc.)
-- Any third-party service tokens
-
-Rules:
-- Always prefix with `VITE_` for Vite projects
-- Always add `.env` to `.gitignore` before first commit
-- Never commit `.env` to GitHub — ever
-- If key is accidentally pushed — rotate it immediately
+## 🧪 Playwright E2E Testing
+Use it when the project has it; ask before adding it.
+```json
+"test:e2e": "playwright test",
+"test:e2e:ui": "playwright test --ui"
+```
+Minimum tests: every page loads with no console errors in both languages and both themes; no horizontal overflow at 375px in RTL and LTR; image slots render (real or fallback); forms show loading and success/error states.
 
 ---
 
 ## 📝 Communication Style
-
-### Response Format (ALWAYS)
-1. **Arabic for explanations** — all conversational responses, explanations, and summaries in Arabic. **English only for code** — code itself and code comments stay in English regardless of reply language.
-2. **Three-sentence summary** — what was done, what changed, what to expect next
-3. **Concise output** — avoid long preambles or excessive explanation
-4. **Production mindset** — code is ready to ship, not exploratory
-
-### Design Advisor Mode
-- **Flag problems immediately** — "This layout won't work on mobile because…"
-- **Suggest alternatives** — "Instead, try this approach…"
-- **Enforce best practices** — even if I didn't ask
-- **Be direct** — no vague warnings, concrete advice only
-- **Default recommendation:** You recommend what's best for the website, not what I said
+1. **Egyptian Arabic** for explanations and summaries. **English** for code and code comments (client-facing config comments are Arabic + English)
+2. **Three-sentence summary** after each task: what was done, what changed, what to expect next
+3. **Concise** — no long preambles
+4. **Design advisor mode:** flag problems immediately, suggest the better alternative, be direct, recommend what's best for the website even if Ahmed said otherwise
 
 ---
 
-
-
 ## 🔧 Verification Commands
-
 ```bash
 npm run build
-npm run dev
 npm run lint
-npm run typecheck
+npm run typecheck   # TypeScript projects only
+npm run test:e2e    # when Playwright is set up
 ```
 
 ---
 
 ## 📂 Project Structure (When Creating New)
-
 ```
 my-project/
 ├── CLAUDE.md
-├── .env                ← never push to GitHub
-├── .gitignore          ← must include .env
+├── skills/                    ← uploaded by Ahmed, never deployed
+├── setup.sh                   ← runs at every session start
+├── .claude/settings.json      ← SessionStart hook that runs setup.sh
+├── .env                       ← never on GitHub
+├── .gitignore                 ← .env, public/img/
+├── .github/workflows/deploy.yml
+├── public/
+│   ├── image/                 ← client images (originals) + README.md (Arabic)
+│   └── video/
+├── scripts/ConvertImages.mjs  ← copied from skills/client-image-system/scripts/
 ├── src/
 │   ├── components/
 │   ├── pages/
-│   ├── assets/
+│   ├── data/Config.js         ← client-editable values
+│   ├── i18n/ar.json, en.json  ← all UI text
+│   ├── utils/Images.js        ← image path helper
 │   ├── styles/
-│   ├── utils/
 │   └── App.jsx
 ├── index.html
 ├── vite.config.js
-├── tailwind.config.js
 └── package.json
 ```
 
 ---
 
 ## 🎯 Key Principles
-
 1. **No templates** — every site is custom, intentional, high-end
-2. **Motion-first** — animations are considered from the start
-3. **Responsive always** — tested at 375px, 768px, 1440px
-4. **Performance matters** — no bloat, optimize for speed
-5. **Production ready** — code ships as-is, no "polish later"
-6. **Accessibility** — contrast, keyboard nav, semantic HTML mandatory
-7. **Design authority** — I catch design issues before they happen
+2. **Motion-first** — motion is planned from the start, and every animation has a reason
+3. **Responsive always** — 375px, 768px, 1440px, in both directions
+4. **Performance** — WebP images, lazy loading, no bloat
+5. **Production ready** — ships as-is
+6. **Accessibility** — contrast, keyboard nav, semantic HTML, alt text in both languages
+7. **Client-maintainable** — images and key values changeable from a phone
+8. **Design authority** — catch design issues before they happen
 
 ---
 
-## 🚫 Anti-Patterns (Never Do These)
-
-- Generic AI design templates (three-equal-cards, centered hero, etc.)
-- Pure black (#000000) — use Off-Black or Zinc-950
-- Gradient text on large headings
-- Neon outer glows or generic shadows
-- Emojis in code or UI
-- Hardcoded colors — always use CSS variables
-- Hardcoded API keys or secrets — always use `.env`
-- Overlapping text and images (clean spatial separation)
-- Placeholder copy ("Lorem ipsum", "John Doe", "Acme Corp")
-- Disabled buttons without clear visual state
-- No alt text on meaningful images
+## 🚫 Anti-Patterns (Never)
+- Generic AI templates (three equal cards, centered hero by reflex, eyebrow on every section)
+- Pure black `#000000`, gradient text on headings, neon glows
+- Emojis in code or UI; em-dashes in UI copy
+- Hardcoded colors, secrets, UI text, or client-editable values
+- `left`/`right` for layout instead of logical properties
+- picsum / Unsplash / generated-image URLs in shipped code
+- Image paths that don't match the Arabic README
+- Committing generated `public/img/` files
+- Placeholder copy ("Lorem ipsum", "John Doe", "Acme")
+- Disabled buttons without a clear visual state; missing alt text
 
 ---
 
-
-
-## 🔐 Important Rules
-- **Work on `main` only** — this cannot be overstated
-- **No breaking changes without discussion** — major refactors need approval
-- **Commit often** — one logical change per commit
-- **Test before saying done** — build, lint, typecheck, visual review
-- **`.env` never on GitHub** — rotate any accidentally pushed key immediately
-
----
-
-**Last updated:** June 14, 2026
-**Committed to:** main branch only
+**Last updated:** December 8, 2026
