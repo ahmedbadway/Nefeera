@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
-import { getAssetSpec } from "../data/Content.js";
-import { useIsRtl } from "../utils/UseLanguage.js";
+import { getAssetAlt, getAssetSpec } from "../data/Content.js";
+import { useIsRtl, useLanguage } from "../utils/UseLanguage.js";
 import Asset from "./Asset.jsx";
 import Reveal from "./Reveal.jsx";
 import { ChevronIcon } from "./Icons.jsx";
@@ -44,6 +44,7 @@ const TAP_SLOP = 10;
 
 function GalleryCard({ src, index, viewLabel, onOpen, draggedFarRef }) {
   const spec = getAssetSpec(src);
+  const language = useLanguage();
   const label = `Gallery ${String(index + 1).padStart(2, "0")}`;
 
   return (
@@ -65,7 +66,7 @@ function GalleryCard({ src, index, viewLabel, onOpen, draggedFarRef }) {
         className="glass-frame group relative block h-full rounded-2xl"
       >
         <span className="sr-only-focusable">
-          {`${viewLabel} — ${spec.alt || label}`}
+          {`${viewLabel}: ${getAssetAlt(src, language) || label}`}
         </span>
 
         <Asset

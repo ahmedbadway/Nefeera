@@ -182,16 +182,17 @@ export default function Nav() {
                 ))}
 
                 <Button
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
+                  href={contact.whatsappUrl || undefined}
+                  target={contact.whatsappUrl ? "_blank" : undefined}
+                  rel={contact.whatsappUrl ? "noopener noreferrer" : undefined}
+                  disabled={!contact.whatsappUrl}
+                  onClick={contact.whatsappUrl ? () => setMenuOpen(false) : undefined}
                   variant="primary"
                   tone="light"
                   icon={<WhatsAppIcon className="h-4 w-4" />}
                   className="mt-9 justify-center"
                 >
-                  {nav.cta}
+                  {contact.whatsappUrl ? nav.cta : contact.whatsappUnavailable}
                 </Button>
               </nav>
             </div>

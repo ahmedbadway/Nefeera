@@ -104,14 +104,15 @@ export default function Hero() {
             transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1], delay: 0.25 }}
           >
             <Button
-              href={contact.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={contact.whatsappUrl || undefined}
+              target={contact.whatsappUrl ? "_blank" : undefined}
+              rel={contact.whatsappUrl ? "noopener noreferrer" : undefined}
+              disabled={!contact.whatsappUrl}
               variant="primary"
               tone={hasDarkMedia ? "dark" : "light"}
               icon={<WhatsAppIcon className="h-4 w-4" />}
             >
-              {hero.primaryCta}
+              {contact.whatsappUrl ? hero.primaryCta : contact.whatsappUnavailable}
             </Button>
 
             <Button

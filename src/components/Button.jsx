@@ -60,6 +60,7 @@ export default function Button({
   icon = null,
   arrow = false,
   className = "",
+  disabled = false,
   children,
   ...rest
 }) {
@@ -71,7 +72,8 @@ export default function Button({
     <Tag
       href={href}
       type={href ? undefined : "button"}
-      className={`pressable group inline-flex min-h-[3.25rem] items-center gap-2.5 rounded-full text-[0.8125rem] font-medium uppercase tracking-wide2 transition-colors duration-300 ${
+      disabled={href ? undefined : disabled}
+      className={`${disabled ? "cursor-not-allowed opacity-55" : "pressable"} group inline-flex min-h-[3.25rem] items-center gap-2.5 rounded-full text-[0.8125rem] font-medium uppercase tracking-wide2 transition-colors duration-300 ${
         arrow ? "ps-7 pe-2" : "px-7"
       } ${look} ${className}`}
       {...rest}

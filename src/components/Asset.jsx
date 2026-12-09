@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
-import { getAssetSpec, getAssetRequirementLabel, getAssetFilename } from "../data/Content.js";
+import {
+  getAssetAlt,
+  getAssetSpec,
+  getAssetRequirementLabel,
+  getAssetFilename,
+} from "../data/Content.js";
+import { useLanguage } from "../utils/UseLanguage.js";
 import { buildPlaceholderSvg } from "../utils/PlaceholderSvg.js";
 import { resolveAssetPath } from "../utils/ResolveAssetPath.js";
 
@@ -58,11 +64,12 @@ export default function Asset({
   sizes,
 }) {
   const [status, setStatus] = useState("loading");
+  const language = useLanguage();
 
   const spec = getAssetSpec(src);
   const resolvedRatio = ratio || spec.ratio || "4/5";
   const resolvedLabel = label || humanizeFilename(src);
-  const resolvedAlt = alt ?? spec.alt ?? "";
+  const resolvedAlt = alt ?? getAssetAlt(src, language);
 
   const hasSource = Boolean(src);
   const isMissing = !hasSource || status === "error";

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { content as englishContent } from "../data/Content.js";
 import { content as arabicContent } from "../data/Content.ar.js";
+import { config } from "../data/Config.js";
 
 /**
  * Which language the site is in, and the copy that goes with it.
@@ -36,7 +37,10 @@ function readStoredLanguage() {
     // preference rather than failing.
   }
 
-  // No stored choice: follow the browser, since an Arabic-speaking visitor
+  // No stored choice: the client's default from Config.js wins when set.
+  if (LANGUAGES[config.defaultLanguage]) return config.defaultLanguage;
+
+  // "auto": follow the browser, since an Arabic-speaking visitor
   // arriving from an Egyptian phone should not have to hunt for the toggle.
   const preferred = typeof navigator !== "undefined" ? navigator.language || "" : "";
   return preferred.toLowerCase().startsWith("ar") ? "ar" : "en";
