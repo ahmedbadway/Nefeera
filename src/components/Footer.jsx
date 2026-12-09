@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 border-t border-champagne/30 py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
           <div className="lg:col-span-5">
             <Logo variant="full" size="md" color="light" className="items-start" />
-            <p className="mt-7 max-w-sm text-[0.875rem] leading-relaxed text-warm-white/65">
+            <p className="mt-7 max-w-sm text-[0.875rem] leading-relaxed text-warm-white/75">
               {footer.tagline}
             </p>
           </div>
@@ -75,7 +75,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-warm-white/10 py-7 text-[0.75rem] text-warm-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-warm-white/10 py-7 text-[0.75rem] text-warm-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {footer.credit}. {footer.rights}
           </p>
