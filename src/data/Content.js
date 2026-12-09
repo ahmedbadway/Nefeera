@@ -10,13 +10,15 @@
  *
  *   2. Every image and video path lives under `assets` below. Components never
  *      hardcode a path and never `import` a media file. Real files are dropped
- *      into /public/assets/ through the GitHub web UI — see public/assets/README.md.
+ *      into /public/image/ through the GitHub web UI (any of jpg, png, webp;
+ *      the build converts them into /assets/images/*.webp). See
+ *      public/image/README.md, the client's Arabic upload guide.
  *
  * `assetSpecs` (bottom of this file) is keyed BY PATH and describes what each
  * slot expects. It drives three things at once, so they can never disagree:
  *   - the aspect-ratio lock that guarantees zero layout shift on swap
  *   - the caption printed inside each missing-asset placeholder
- *   - the checklist table in public/assets/README.md
+ *   - the checklist table in public/image/README.md
  */
 
 export const content = {
@@ -277,11 +279,13 @@ content.contact.whatsappUrl = `https://wa.me/${content.contact.whatsapp}?text=${
  *         file in causes ZERO layout shift
  * maxKB:  maximum file size; larger files hurt load time on Egyptian mobile data
  * usedIn: plain-language location, for the non-developer uploading the file
+ * usedInAr: the same, in Egyptian Arabic, for public/image/README.md
  * alt:    the alt text used when the real image loads (screen readers)
  */
 export const assetSpecs = {
   // ---- Hero video ----------------------------------------------------------
   "/assets/video/hero.mp4": {
+    usedInAr: "فيديو الخلفية اللي ورا الموقع كله، على الموبايل والكمبيوتر",
     kind: "video",
     w: 1920,
     h: 1080,
@@ -294,6 +298,7 @@ export const assetSpecs = {
 
   // ---- Hero still ----------------------------------------------------------
   "/assets/images/hero-poster.webp": {
+    usedInAr: "صورة ثابتة من الفيديو بتظهر لحد ما الفيديو يشتغل، أو بدله لو الموبايل منع تشغيله",
     kind: "image",
     w: 464,
     h: 832,
@@ -315,6 +320,7 @@ export const assetSpecs = {
     alt: "Nefeera — wedding planning and design by Yomna El Hadad",
   },
   "/assets/images/logo.png": {
+    usedInAr: "اللوجو في أعلى الموقع وفي آخره. لازم خلفيته شفافة",
     kind: "logo",
     w: 1200,
     h: null,
@@ -326,6 +332,7 @@ export const assetSpecs = {
 
   // ---- About ---------------------------------------------------------------
   "/assets/images/about-yomna.webp": {
+    usedInAr: "قسم عن نفيرة: صورة يمنى",
     kind: "image",
     w: 1200,
     h: 1200,
@@ -338,6 +345,7 @@ export const assetSpecs = {
 
   // ---- Featured wedding ----------------------------------------------------
   "/assets/images/case-01.webp": {
+    usedInAr: "قسم فرح مختار: الصورة الكبيرة جنب الكلام",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -348,6 +356,7 @@ export const assetSpecs = {
     alt: "Ceremony and reception design for a Nefeera wedding",
   },
   "/assets/images/case-02.webp": {
+    usedInAr: "قسم فرح مختار: أول صورة في صف التلات صور",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -358,6 +367,7 @@ export const assetSpecs = {
     alt: "Table and place setting detail",
   },
   "/assets/images/case-03.webp": {
+    usedInAr: "قسم فرح مختار: تاني صورة في صف التلات صور",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -368,6 +378,7 @@ export const assetSpecs = {
     alt: "Floral installation detail",
   },
   "/assets/images/case-04.webp": {
+    usedInAr: "قسم فرح مختار: تالت صورة في صف التلات صور",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -383,6 +394,7 @@ export const assetSpecs = {
   // rather than a row of identical cards. Each slot's ratio is fixed here, so
   // the mixed grid is exactly as strict a contract as a uniform one would be.
   "/assets/images/gallery-01.webp": {
+    usedInAr: "المعرض: الصورة رقم 1",
     kind: "image",
     w: 1200,
     h: 1600,
@@ -393,6 +405,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 1",
   },
   "/assets/images/gallery-02.webp": {
+    usedInAr: "المعرض: الصورة رقم 2",
     kind: "image",
     w: 1200,
     h: 1600,
@@ -403,6 +416,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 2",
   },
   "/assets/images/gallery-03.webp": {
+    usedInAr: "المعرض: الصورة رقم 3",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -413,6 +427,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 3",
   },
   "/assets/images/gallery-04.webp": {
+    usedInAr: "المعرض: الصورة رقم 4",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -423,6 +438,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 4",
   },
   "/assets/images/gallery-05.webp": {
+    usedInAr: "المعرض: الصورة رقم 5",
     kind: "image",
     w: 1080,
     h: 1920,
@@ -433,6 +449,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 5",
   },
   "/assets/images/gallery-06.webp": {
+    usedInAr: "المعرض: الصورة رقم 6",
     kind: "image",
     w: 1200,
     h: 1600,
@@ -443,6 +460,7 @@ export const assetSpecs = {
     alt: "Wedding detail — gallery image 6",
   },
   "/assets/images/gallery-07.webp": {
+    usedInAr: "المعرض: الصورة رقم 7",
     kind: "image",
     w: 1080,
     h: 1920,
