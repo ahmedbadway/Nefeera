@@ -104,7 +104,7 @@ export function buildPlaceholderSvg({
 
   // The mark: a stylized noon (ن) bowl with its dot — the first letter of the
   // name, drawn as a single nib-weighted stroke. Deliberately abstract: this is
-  // a stand-in until /assets/images/logo.svg is uploaded, not the brand mark.
+  // a stand-in until the real logo is uploaded, not the brand mark.
   const markSvg = `
     <g transform="translate(${(cx - markWidth / 2).toFixed(2)} ${markTop.toFixed(2)}) scale(${(
     markWidth / 120

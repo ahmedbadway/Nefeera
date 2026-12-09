@@ -7,8 +7,11 @@ import { resolveAssetPath } from "../utils/ResolveAssetPath.js";
  *
  * DROP-IN OVERRIDE:
  * If a real logo file is uploaded it replaces the drawn version everywhere at
- * once. Probe order is logo.svg, then logo.png, then the drawn fallback — the
- * client may only have a raster file, so both are accepted.
+ * once. The client uploads public/image/logo.png (or .jpg/.webp); the image
+ * converter writes it to /assets/images/logo.png, which is the only file
+ * probed. There is no SVG slot: the converter only reads raster images, so a
+ * logo.svg could never reach the built site, and probing for it only logged a
+ * 404 on every page load.
  *
  * The drawn version renders FIRST and the probe swaps it out afterwards. Doing
  * it in that order means there is never a blank gap or a broken-image flash
@@ -20,7 +23,7 @@ import { resolveAssetPath } from "../utils/ResolveAssetPath.js";
  * than an attempt at real calligraphy: hand-authored bezier curves cannot
  * faithfully reproduce an actual calligraphic logo, and pseudo-Arabic
  * letterforms read as wrong to anyone who reads the script. Upload the real
- * logo.svg to replace it.
+ * logo to replace it.
  *
  * Only the mark is SVG. The wordmark and sublines are real HTML text so they
  * use the loaded Cormorant Garamond webfont, stay selectable and searchable,
@@ -119,7 +122,7 @@ export default function Logo({
   const { images } = content.assets;
   const { brand } = content;
 
-  const uploaded = useFirstAvailableAsset([images.logoSvg, images.logoPng]);
+  const uploaded = useFirstAvailableAsset([images.logoPng]);
 
   const scale = SIZES[size] || SIZES.md;
   const palette = COLORS[color] || COLORS.dark;

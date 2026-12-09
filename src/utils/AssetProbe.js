@@ -11,7 +11,7 @@ import { resolveAssetPath } from "./ResolveAssetPath.js";
  *   - The background film needs to know whether a poster still exists before
  *     deciding what to paint before the first frame decodes. (The VIDEO itself
  *     is never gated on a probe any more — see VideoAsset.jsx.)
- *   - Logo must choose between logo.svg, logo.png, and the drawn fallback.
+ *   - Logo must choose between an uploaded logo.png and the drawn fallback.
  *
  * THE HTML TRAP:
  * Static hosts (Vercel, Netlify, GitHub Pages with SPA rewrites) answer a
@@ -112,7 +112,7 @@ function probeAsset(path) {
 
 /**
  * Probe several paths in order and resolve with the first one that is
- * definitely there. Used by Logo to prefer logo.svg, then logo.png, then the
+ * definitely there. Used by Logo to pick an uploaded logo.png over the
  * drawn mark — a decorative choice, so an unknown falls through to the mark.
  *
  * @param {string[]} paths
