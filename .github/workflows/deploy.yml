@@ -29,6 +29,10 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the image conversion uses commit times to decide
+          # which upload wins when two files share a slot.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:

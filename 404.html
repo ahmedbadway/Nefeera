@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>الصفحة غير موجودة | Page not found · Nefeera</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta name="theme-color" content="#FAF9F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C221E" media="(prefers-color-scheme: dark)" />
+    <style>
+      /* GitHub Pages serves this file for any path that does not exist.
+         It is deliberately standalone (no React, no bundle): a broken link
+         should still land on something that looks like Nefeera. */
+      :root {
+        color-scheme: light dark;
+        --surface: oklch(98.15% 0.0067 97.35);
+        --text: oklch(29.04% 0.0165 156.05);
+        --text-muted: oklch(49.68% 0.0215 150.21);
+        --accent: oklch(52.46% 0.0623 86.59);
+        --border: oklch(83.19% 0.0597 86.49);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: oklch(22.5% 0.014 156);
+          --text: oklch(95.5% 0.008 97);
+          --text-muted: oklch(78% 0.014 140);
+          --accent: oklch(83.19% 0.0597 86.49);
+          --border: oklch(52.46% 0.0623 86.59);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+        background: var(--surface);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 34rem; text-align: center; }
+      .rule { width: 3rem; height: 1px; margin: 0 auto 2rem; background: var(--border); }
+      h1 { margin: 0 0 0.75rem; font-weight: 400; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.3; }
+      p { margin: 0 0 2.5rem; color: var(--text-muted); line-height: 1.7; }
+      .en h1 { font-family: Georgia, serif; }
+      .en { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid color-mix(in oklch, var(--border) 50%, transparent); }
+      a {
+        display: inline-block;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background: var(--text);
+        color: var(--surface);
+        text-decoration: none;
+        font-size: 0.875rem;
+      }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="rule" aria-hidden="true"></div>
+      <section lang="ar" dir="rtl">
+        <h1>هذه الصفحة غير موجودة</h1>
+        <p>ربما تغيّر الرابط، أو فيه خطأ في الكتابة.</p>
+        <a href="%BASE_URL%">العودة إلى الصفحة الرئيسية</a>
+      </section>
+      <section class="en" lang="en" dir="ltr">
+        <h1>This page does not exist</h1>
+        <p>The link may have changed, or there is a typo in the address.</p>
+        <a href="%BASE_URL%">Back to the home page</a>
+      </section>
+    </main>
+  </body>
+</html>
