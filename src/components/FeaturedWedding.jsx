@@ -14,8 +14,8 @@ import SectionHeading from "./SectionHeading.jsx";
  *
  * NO CLIENT DETAILS ARE INVENTED. Couple name, venue, date, and guest count are
  * absent on purpose — see the note in Content.js. Until real, permissioned
- * details are added to `featured.details`, the section shows a small
- * "details to be added" line and talks about the approach instead.
+ * details are added to `featured.details`, the details column is simply not
+ * rendered and the section talks about the approach instead.
  */
 export default function FeaturedWedding() {
   const { featured, assets } = useContent();
@@ -45,9 +45,9 @@ export default function FeaturedWedding() {
                 />
               </div>
 
-              <div className="lg:col-span-4 lg:col-start-9">
-                <Reveal delay={0.12}>
-                  {hasDetails ? (
+              {hasDetails ? (
+                <div className="lg:col-span-4 lg:col-start-9">
+                  <Reveal delay={0.12}>
                     <dl className="space-y-3 border-s border-champagne/60 ps-6">
                       {featured.details.map((detail) => (
                         <div key={detail.label}>
@@ -58,13 +58,9 @@ export default function FeaturedWedding() {
                         </div>
                       ))}
                     </dl>
-                  ) : (
-                    <p className="border-s border-champagne/60 ps-6 text-[0.75rem] uppercase tracking-wide2 text-sage-deep">
-                      {featured.detailsPending}
-                    </p>
-                  )}
-                </Reveal>
-              </div>
+                  </Reveal>
+                </div>
+              ) : null}
             </div>
 
             {/* Opening image beside the copy.
@@ -95,9 +91,7 @@ export default function FeaturedWedding() {
                 <div className="space-y-5">
                   {featured.body.map((paragraph, index) => (
                     <Reveal key={paragraph.slice(0, 32)} delay={index * 0.06}>
-                      <p className="text-[0.9375rem] leading-[1.8] text-ink-muted">
-                        {paragraph}
-                      </p>
+                      <p className="text-[0.9375rem] leading-[1.8] text-ink-muted">{paragraph}</p>
                     </Reveal>
                   ))}
                 </div>

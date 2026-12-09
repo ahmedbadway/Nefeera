@@ -1,4 +1,4 @@
-import { content as english } from "./Content.js";
+import { content as english, buildWhatsAppUrl } from "./Content.js";
 
 /**
  * ARABIC COPY.
@@ -15,8 +15,8 @@ import { content as english } from "./Content.js";
  *  - The brand wordmark stays Latin ("NEFEERA"). It is a logotype, not a word
  *    to be translated, and it is drawn as Latin letterforms in Logo.jsx.
  *  - The same two refusals as the English file hold here: no invented couple
- *    details in `featured`, no invented testimonials. Both render as visible
- *    "to be added" states until real, permissioned content exists.
+ *    details in `featured`, no invented testimonials. Both stay hidden
+ *    until real, permissioned content exists (reviews live in Config.js).
  *
  * FOR AHMED: this is a first pass on the wording. Read it as a draft and
  * change any phrasing that is not how Yomna would say it — the meaning is
@@ -24,7 +24,7 @@ import { content as english } from "./Content.js";
  */
 const arabic = {
   meta: {
-    title: "نفيرة — تنسيق وتصميم أفراح بإشراف يمنى الحداد",
+    title: "نفيرة | تنسيق وتصميم أفراح بإشراف يمنى الحداد",
     description:
       "نفيرة تنسّق وتصمّم الأفراح في مصر لعدد محدود من العرسان كل موسم. تخطيط كامل، وتصميم، وإدارة يوم الفرح بإشراف يمنى الحداد.",
   },
@@ -34,6 +34,7 @@ const arabic = {
     name: "NEFEERA",
     subline: "بإشراف يمنى الحداد",
     discipline: "تنسيق وتصميم أفراح",
+    logoLabel: "نفيرة بإشراف يمنى الحداد، تنسيق وتصميم أفراح",
   },
 
   nav: {
@@ -41,6 +42,7 @@ const arabic = {
     menuLabel: "القائمة الرئيسية",
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
+    languageLabel: "اللغة",
     items: [
       { id: "about", label: "عن نفيرة", href: "#about" },
       { id: "featured", label: "فرح مختار", href: "#featured" },
@@ -52,9 +54,9 @@ const arabic = {
   },
 
   hero: {
-    eyebrow: "تنسيق وتصميم أفراح — مصر",
+    eyebrow: "تنسيق وتصميم أفراح، مصر",
     headline: "أفراح تشبه أصحابها.",
-    body: "نفيرة تأخذ عددًا محدودًا من الأفراح كل موسم، حتى يحصل كل فرح على الاهتمام الذي يجعله مدروسًا لا مجمّعًا — من أول حديث إلى آخر طاولة تُرفع.",
+    body: "نفيرة تأخذ عددًا محدودًا من الأفراح كل موسم، حتى يحصل كل فرح على الاهتمام الذي يجعله مدروسًا لا مجمّعًا، من أول حديث إلى آخر طاولة تُرفع.",
     primaryCta: "ابدأ الحديث",
     secondaryCta: "شاهد الأعمال",
     secondaryHref: "#gallery",
@@ -66,7 +68,7 @@ const arabic = {
     headline: "يمنى الحداد",
     lead: "نفيرة تقودها يمنى الحداد، التي تخطط وتصمم كل فرح بنفسها.",
     body: [
-      "نفيرة موجودة لأن معظم الأفراح تُخطَّط بالتوزيع — منسّق القاعة هنا، ومنسّق الزهور هناك، وأحد أفراد العائلة ومعه جدول — فتخرج النتيجة وكأنها تفاوض لا تصميم.",
+      "نفيرة موجودة لأن معظم الأفراح تُخطَّط بالتوزيع: منسّق القاعة هنا، ومنسّق الزهور هناك، وأحد أفراد العائلة ومعه جدول. فتخرج النتيجة وكأنها تفاوض لا تصميم.",
       "العمل هنا يسير عكس ذلك. شخص واحد يمسك الصورة كاملة: اتجاه التصميم، واختيار المورّدين، ومجرى اليوم، ومئة قرار صغير بينها لا يلاحظها أحد منفردة لكن الجميع يشعر بها مجتمعة.",
       "وهذا يعني قبول أفراح أقل مما يسمح به التقويم. إنها الطريقة الوحيدة للحفاظ على المستوى.",
     ],
@@ -83,11 +85,10 @@ const arabic = {
     headline: "فرح واحد، من أوله لآخره.",
     // Same refusal as the English file: no couple name, venue, date, or guest
     // count until Ahmed has permission to publish real ones.
-    detailsPending: "تفاصيل الفرح ستُضاف لاحقًا",
     details: [],
     body: [
       "كل فرح تأخذه نفيرة يحصل على المعاملة نفسها: اتجاه تصميمي يُحدَّد مبكرًا ويُحافَظ عليه حتى النهاية، بدل أن يُقرَّر قطعة بقطعة كلما حان موعد دفعة.",
-      "الألوان، والطاولة، والإضاءة، والزهور، والمطبوعات، وإيقاع الليلة — كلها تُقرَّر كشيء واحد. حين يُحسم الاتجاه أولًا، تتوقف القرارات المنفردة عن كونها جدالًا وتصبح بديهية.",
+      "الألوان، والطاولة، والإضاءة، والزهور، والمطبوعات، وإيقاع الليلة: كلها تُقرَّر كشيء واحد. حين يُحسم الاتجاه أولًا، تتوقف القرارات المنفردة عن كونها جدالًا وتصبح بديهية.",
     ],
     pullQuote:
       "الفرق بين فرح جميل وفرح لا يُنسى هو غالبًا قرار اتُّخذ قبله بستة أشهر.",
@@ -107,7 +108,7 @@ const arabic = {
       {
         number: "٠١",
         title: "الحديث",
-        body: "نتحدث قبل أي شيء آخر — عنكما، وعن قائمة المدعوين، والميزانية الحقيقية، وما تريدان أن تشعرا به تلك الليلة. لا عرض قبل أن يتضح هذا.",
+        body: "نتحدث قبل أي شيء آخر: عنكما، وعن قائمة المدعوين، والميزانية الحقيقية، وما تريدان أن تشعرا به تلك الليلة. لا عرض قبل أن يتضح هذا.",
       },
       {
         number: "٠٢",
@@ -147,24 +148,16 @@ const arabic = {
   testimonials: {
     eyebrow: "بكلماتهم",
     headline: "ماذا يقول العرسان.",
-    // Same refusal as the English file: nothing invented, visible placeholders
-    // until real permissioned quotes exist.
-    pendingLabel: "رأي عميل — سيُضاف لاحقًا",
-    pendingHint: "استبدله في src/data/Content.ar.js قبل الإطلاق",
-    items: [
-      { id: "t1", quote: null, attribution: null },
-      { id: "t2", quote: null, attribution: null },
-      { id: "t3", quote: null, attribution: null },
-    ],
   },
 
   contact: {
     eyebrow: "تواصل",
     headline: "احكِ لي عن فرحك.",
-    body: "أسرع طريقة للوصول إلى نفيرة هي واتساب. أرسل التاريخ الذي تفكر فيه، وعدد المدعوين تقريبًا، والمكان الذي في بالك — هذا يكفي للبداية.",
+    body: "أسرع طريقة للوصول إلى نفيرة هي واتساب. أرسل التاريخ الذي تفكر فيه، وعدد المدعوين تقريبًا، والمكان الذي في بالك. هذا يكفي للبداية.",
 
     whatsappCta: "راسلنا على واتساب",
     whatsappFloatLabel: "راسل نفيرة على واتساب",
+    whatsappUnavailable: "واتساب غير متاح حاليًا",
 
     channelsLabel: "قنوات مباشرة",
   },
@@ -202,9 +195,7 @@ export const content = {
   contact: {
     ...english.contact,
     ...arabic.contact,
-    whatsappUrl: `https://wa.me/${english.contact.whatsapp}?text=${encodeURIComponent(
-      "أهلًا نفيرة، حابب أتكلم معاكم عن تنسيق فرحي."
-    )}`,
+    whatsappUrl: buildWhatsAppUrl("أهلًا نفيرة، حابب أتكلم معاكم عن تنسيق فرحي."),
   },
   footer: arabic.footer,
   // assets and everything else fall through from the English object.

@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "i18n:check": "node scripts/CheckTranslations.mjs",
     "placeholders": "node scripts/GeneratePlaceholders.mjs",
     "assets:readme": "node scripts/GenerateAssetReadme.mjs",
     "assets": "npm run placeholders && npm run assets:readme",

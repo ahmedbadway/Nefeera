@@ -16,13 +16,16 @@ import { WhatsAppIcon, InstagramIcon, MailIcon, ArrowIcon } from "./Icons.jsx";
  * (201278765948), while humans need to read it as +20 127 876 5948. Deriving
  * one from the other at runtime is how that link quietly breaks.
  *
- * The email row renders only once a real address replaces EMAIL_PLACEHOLDER.
- * A mailto pointing at a placeholder is worse than no email row at all.
+ * Every channel row renders only when its value is set in Config.js. A link
+ * pointing at nothing is worse than no row at all; with no WhatsApp number the
+ * main button stays visible but says the channel is not available yet.
  */
 export default function Contact() {
   const { contact } = useContent();
 
-  const hasEmail = Boolean(contact.email) && contact.email !== "EMAIL_PLACEHOLDER";
+  const hasWhatsApp = Boolean(contact.whatsappUrl);
+  const hasInstagram = Boolean(contact.instagram);
+  const hasEmail = Boolean(contact.email);
 
   return (
     <section
@@ -57,16 +60,17 @@ export default function Contact() {
 
             <Reveal delay={0.18}>
               <Button
-                href={contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={contact.whatsappUrl || undefined}
+                target={hasWhatsApp ? "_blank" : undefined}
+                rel={hasWhatsApp ? "noopener noreferrer" : undefined}
+                disabled={!hasWhatsApp}
                 variant="primary"
                 tone="dark"
                 icon={<WhatsAppIcon className="h-[1.125rem] w-[1.125rem]" />}
                 arrow
                 className="mt-10"
               >
-                {contact.whatsappCta}
+                {hasWhatsApp ? contact.whatsappCta : contact.whatsappUnavailable}
               </Button>
             </Reveal>
           </div>
@@ -79,39 +83,43 @@ export default function Contact() {
               </h3>
 
               <ul className="mt-7 border-t border-warm-white/15">
-                <li>
-                  <a
-                    href={contact.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 border-b border-warm-white/15 py-5 transition-colors duration-200 hover:text-champagne"
-                  >
-                    <span className="flex items-center gap-3.5">
-                      <WhatsAppIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-champagne" />
-                      <span className="text-[0.875rem]" dir="ltr">
-                        {contact.whatsappDisplay}
+                {hasWhatsApp ? (
+                  <li>
+                    <a
+                      href={contact.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-warm-white/15 py-5 transition-colors duration-200 hover:text-champagne"
+                    >
+                      <span className="flex items-center gap-3.5">
+                        <WhatsAppIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-champagne" />
+                        <span className="text-[0.875rem]" dir="ltr">
+                          {contact.whatsappDisplay}
+                        </span>
                       </span>
-                    </span>
-                    <ArrowIcon className="h-4 w-4 shrink-0 opacity-45 transition-all duration-300 ease-out-strong group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />
-                  </a>
-                </li>
+                      <ArrowIcon className="h-4 w-4 shrink-0 opacity-45 transition-all duration-300 ease-out-strong group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />
+                    </a>
+                  </li>
+                ) : null}
 
-                <li>
-                  <a
-                    href={contact.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 border-b border-warm-white/15 py-5 transition-colors duration-200 hover:text-champagne"
-                  >
-                    <span className="flex items-center gap-3.5">
-                      <InstagramIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-champagne" />
-                      <span className="text-[0.875rem]" dir="ltr">
-                        {contact.instagramHandle}
+                {hasInstagram ? (
+                  <li>
+                    <a
+                      href={contact.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-4 border-b border-warm-white/15 py-5 transition-colors duration-200 hover:text-champagne"
+                    >
+                      <span className="flex items-center gap-3.5">
+                        <InstagramIcon className="h-[1.125rem] w-[1.125rem] shrink-0 text-champagne" />
+                        <span className="text-[0.875rem]" dir="ltr">
+                          {contact.instagramHandle}
+                        </span>
                       </span>
-                    </span>
-                    <ArrowIcon className="h-4 w-4 shrink-0 opacity-45 transition-all duration-300 ease-out-strong group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />
-                  </a>
-                </li>
+                      <ArrowIcon className="h-4 w-4 shrink-0 opacity-45 transition-all duration-300 ease-out-strong group-hover:translate-x-1 group-hover:opacity-100 rtl:group-hover:-translate-x-1" />
+                    </a>
+                  </li>
+                ) : null}
 
                 {hasEmail ? (
                   <li>

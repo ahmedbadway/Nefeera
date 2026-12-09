@@ -49,28 +49,32 @@ export default function Footer() {
 
           <div className="lg:col-span-3 lg:col-start-10">
             <ul className="space-y-3.5">
-              <li>
-                <a
-                  href={contact.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-[0.8125rem] text-warm-white/70 transition-colors duration-200 hover:text-champagne"
-                >
-                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                  <span dir="ltr">{contact.whatsappDisplay}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-[0.8125rem] text-warm-white/70 transition-colors duration-200 hover:text-champagne"
-                >
-                  <InstagramIcon className="h-4 w-4 shrink-0" />
-                  <span dir="ltr">{contact.instagramHandle}</span>
-                </a>
-              </li>
+              {contact.whatsappUrl ? (
+                <li>
+                  <a
+                    href={contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 text-[0.8125rem] text-warm-white/70 transition-colors duration-200 hover:text-champagne"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                    <span dir="ltr">{contact.whatsappDisplay}</span>
+                  </a>
+                </li>
+              ) : null}
+              {contact.instagram ? (
+                <li>
+                  <a
+                    href={contact.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 text-[0.8125rem] text-warm-white/70 transition-colors duration-200 hover:text-champagne"
+                  >
+                    <InstagramIcon className="h-4 w-4 shrink-0" />
+                    <span dir="ltr">{contact.instagramHandle}</span>
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

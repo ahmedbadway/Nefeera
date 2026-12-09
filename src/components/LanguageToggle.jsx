@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { LANGUAGES, setLanguage, useLanguage } from "../utils/UseLanguage.js";
+import { LANGUAGES, setLanguage, useContent, useLanguage } from "../utils/UseLanguage.js";
 
 /**
  * EN / ع switch.
@@ -20,6 +20,7 @@ import { LANGUAGES, setLanguage, useLanguage } from "../utils/UseLanguage.js";
  */
 export default function LanguageToggle({ variant = "pill", className = "" }) {
   const language = useLanguage();
+  const { nav } = useContent();
   const prefersReducedMotion = useReducedMotion();
 
   const compact = variant === "pill";
@@ -28,7 +29,7 @@ export default function LanguageToggle({ variant = "pill", className = "" }) {
   return (
     <div
       role="group"
-      aria-label="Language / اللغة"
+      aria-label={nav.languageLabel}
       className={`relative inline-flex shrink-0 items-center rounded-full bg-ink/5 p-0.5 ${className}`}
     >
       {codes.map((code) => {

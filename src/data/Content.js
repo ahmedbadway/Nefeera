@@ -19,9 +19,11 @@
  *   - the checklist table in public/assets/README.md
  */
 
+import { config } from "./Config.js";
+
 export const content = {
   meta: {
-    title: "Nefeera — Wedding Planning & Design by Yomna El Hadad",
+    title: "Nefeera | Wedding Planning & Design by Yomna El Hadad",
     description:
       "Nefeera plans and designs weddings across Egypt with a small number of couples each season. Full planning, design direction, and day-of production led by Yomna El Hadad.",
   },
@@ -30,6 +32,8 @@ export const content = {
     name: "NEFEERA",
     subline: "BY YOMNA EL HADAD",
     discipline: "WEDDING PLANNING & DESIGN",
+    // What a screen reader says for the logo.
+    logoLabel: "Nefeera by Yomna El Hadad, wedding planning and design",
   },
 
   nav: {
@@ -37,6 +41,7 @@ export const content = {
     menuLabel: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    languageLabel: "Language",
     items: [
       { id: "about", label: "About", href: "#about" },
       { id: "featured", label: "Featured", href: "#featured" },
@@ -48,9 +53,9 @@ export const content = {
   },
 
   hero: {
-    eyebrow: "Wedding planning & design — Egypt",
+    eyebrow: "Wedding planning & design, Egypt",
     headline: "Weddings that feel like the people in them.",
-    body: "Nefeera takes a small number of weddings each season, so that every one gets the attention it takes to feel considered rather than assembled — from the first conversation to the last table cleared.",
+    body: "Nefeera takes a small number of weddings each season, so that every one gets the attention it takes to feel considered rather than assembled, from the first conversation to the last table cleared.",
     primaryCta: "Start a conversation",
     secondaryCta: "See the work",
     secondaryHref: "#gallery",
@@ -62,7 +67,7 @@ export const content = {
     headline: "Yomna El Hadad",
     lead: "Nefeera is led by Yomna El Hadad, who plans and designs each wedding personally.",
     body: [
-      "Nefeera exists because most weddings are planned by committee — a venue coordinator here, a florist there, a family member with a spreadsheet — and the result feels like it was negotiated rather than designed.",
+      "Nefeera exists because most weddings are planned by committee: a venue coordinator here, a florist there, a family member with a spreadsheet. The result feels like it was negotiated rather than designed.",
       "The work here runs the other way. One person holds the whole picture: the design direction, the vendor decisions, the run of the day, and the hundred small choices in between that nobody notices individually but everybody feels together.",
       "That means taking on fewer weddings than the calendar would allow. It is the only way the standard holds.",
     ],
@@ -80,12 +85,11 @@ export const content = {
     // NOTE FOR AHMED: no couple name, venue, date, or guest count appears here
     // on purpose. Inventing those would be fabricating client details. Add the
     // real ones to `details` below when you have permission to publish them —
-    // the section renders a small "details to be added" note until you do.
-    detailsPending: "Wedding details to be added",
+    // the details column is simply not rendered until you do.
     details: [],
     body: [
       "Every wedding Nefeera takes on gets the same treatment: a design direction set early and held all the way through, rather than decided piece by piece as deposits come due.",
-      "The palette, the table, the light, the flowers, the paper, the pacing of the evening — all decided as one thing. When the direction is set first, the individual choices stop being arguments and start being obvious.",
+      "The palette, the table, the light, the flowers, the paper, the pacing of the evening: all decided as one thing. When the direction is set first, the individual choices stop being arguments and start being obvious.",
     ],
     pullQuote:
       "The difference between a beautiful wedding and a memorable one is usually a decision made six months earlier.",
@@ -105,7 +109,7 @@ export const content = {
       {
         number: "01",
         title: "Conversation",
-        body: "We talk before anything else — about the two of you, the guest list, the budget you actually have, and what you want the evening to feel like. No proposal until this is clear.",
+        body: "We talk before anything else: about the two of you, the guest list, the budget you actually have, and what you want the evening to feel like. No proposal until this is clear.",
       },
       {
         number: "02",
@@ -145,42 +149,28 @@ export const content = {
   testimonials: {
     eyebrow: "In their words",
     headline: "What couples say.",
-    // NOTE FOR AHMED: Nefeera has no published testimonials yet. These three
-    // cards render as VISIBLE placeholders on purpose — dashed gold border, no
-    // invented names, no invented quotes. Replace each `quote`/`attribution`
-    // with a real, permissioned client quote before launch. Do not ship the
-    // site publicly with these still empty.
-    pendingLabel: "Client testimonial — to be added",
-    pendingHint: "Replace in src/data/Content.js before launch",
-    items: [
-      { id: "t1", quote: null, attribution: null },
-      { id: "t2", quote: null, attribution: null },
-      { id: "t3", quote: null, attribution: null },
-    ],
+    // The quotes themselves live in Config.js (`reviews`). While that list is
+    // empty the whole section, and its place in the page, is hidden: nothing
+    // here is invented, and a visible "to be added" card is not for visitors.
   },
 
   contact: {
     eyebrow: "Contact",
     headline: "Tell me about your wedding.",
-    body: "The fastest way to reach Nefeera is WhatsApp. Send the date you have in mind, roughly how many guests, and where you are thinking — that is enough to start.",
+    body: "The fastest way to reach Nefeera is WhatsApp. Send the date you have in mind, roughly how many guests, and where you are thinking. That is enough to start.",
 
-    // CHANGING THE NUMBER: edit these two lines and nothing else.
-    // `whatsapp` is the raw international form wa.me demands — no plus, no
-    // leading zero, no spaces — and the link below is built from it, so the
-    // two can no longer drift apart. `whatsappDisplay` stays written out by
-    // hand because that is a typographic choice, not a derivable one.
-    whatsapp: "201278765948",
-    whatsappDisplay: "+20 127 876 5948",
+    // Client-editable values (number, Instagram, email) live in Config.js.
+    // They are copied in here so components keep reading one object.
+    whatsapp: config.whatsapp,
+    whatsappDisplay: config.whatsappDisplay,
     whatsappCta: "Message on WhatsApp",
     whatsappFloatLabel: "Message Nefeera on WhatsApp",
+    whatsappUnavailable: "WhatsApp not available yet",
 
-    instagram: "https://www.instagram.com/byyomnaelhadad",
-    instagramHandle: "@byyomnaelhadad",
+    instagram: config.instagram,
+    instagramHandle: config.instagramHandle,
 
-    // NOTE FOR AHMED: replace EMAIL_PLACEHOLDER with the real address.
-    // Until then the email row is hidden from the page automatically —
-    // see Contact.jsx. Nothing breaks, it simply does not render.
-    email: "EMAIL_PLACEHOLDER",
+    email: config.email,
 
     channelsLabel: "Direct channels",
   },
@@ -257,16 +247,16 @@ export const content = {
 };
 
 /**
- * The WhatsApp deep link, built from the raw number above so a number change
+ * The WhatsApp deep link, built from the raw number in Config.js so a number change
  * cannot leave a stale link behind. The prefilled opener matters: a message
  * already written measurably raises the chance someone actually sends it.
  *
  * Assigned after the object literal rather than inside it because an object
  * cannot reference its own properties while it is still being defined.
  */
-content.contact.whatsappUrl = `https://wa.me/${content.contact.whatsapp}?text=${encodeURIComponent(
+content.contact.whatsappUrl = buildWhatsAppUrl(
   "Hi Nefeera, I'd like to talk about planning my wedding."
-)}`;
+);
 
 /**
  * ASSET SPECIFICATIONS — keyed by the exact path in `content.assets`.
@@ -278,6 +268,7 @@ content.contact.whatsappUrl = `https://wa.me/${content.contact.whatsapp}?text=${
  * maxKB:  maximum file size; larger files hurt load time on Egyptian mobile data
  * usedIn: plain-language location, for the non-developer uploading the file
  * alt:    the alt text used when the real image loads (screen readers)
+ * altAr:  the same alt text in Arabic, used when the page is in Arabic
  */
 export const assetSpecs = {
   // ---- Hero video ----------------------------------------------------------
@@ -290,6 +281,7 @@ export const assetSpecs = {
     usedIn:
       "Background film — the single video behind the whole site, on phones and desktop alike. Landscape. A vertical file works too; wide screens crop it to its middle band.",
     alt: "Nefeera wedding film",
+    altAr: "فيلم أفراح نفيرة",
   },
 
   // ---- Hero still ----------------------------------------------------------
@@ -302,6 +294,7 @@ export const assetSpecs = {
     usedIn:
       "Background film — the still shown before the video decodes its first frame, and instead of it whenever playback is refused or the visitor has asked for reduced motion. Cut from the film itself so the two match.",
     alt: "A Nefeera table setting under a green lantern",
+    altAr: "طاولة من تنسيق نفيرة تحت فانوس أخضر",
   },
 
   // ---- Logo ----------------------------------------------------------------
@@ -312,7 +305,8 @@ export const assetSpecs = {
     ratio: "auto",
     maxKB: 20,
     usedIn: "Header, footer, and favicon — preferred format. Overrides the drawn logo everywhere at once.",
-    alt: "Nefeera — wedding planning and design by Yomna El Hadad",
+    alt: "Nefeera, wedding planning and design by Yomna El Hadad",
+    altAr: "نفيرة، تنسيق وتصميم أفراح بإشراف يمنى الحداد",
   },
   "/assets/images/logo.png": {
     kind: "logo",
@@ -321,7 +315,8 @@ export const assetSpecs = {
     ratio: "auto",
     maxKB: 200,
     usedIn: "Header and footer — fallback if you only have a raster logo. Must have a transparent background.",
-    alt: "Nefeera — wedding planning and design by Yomna El Hadad",
+    alt: "Nefeera, wedding planning and design by Yomna El Hadad",
+    altAr: "نفيرة، تنسيق وتصميم أفراح بإشراف يمنى الحداد",
   },
 
   // ---- About ---------------------------------------------------------------
@@ -334,6 +329,7 @@ export const assetSpecs = {
     usedIn:
       "About section — portrait of Yomna El Hadad",
     alt: "Yomna El Hadad, founder and lead planner of Nefeera",
+    altAr: "يمنى الحداد، مؤسسة نفيرة ومنسّقتها الرئيسية",
   },
 
   // ---- Featured wedding ----------------------------------------------------
@@ -346,6 +342,7 @@ export const assetSpecs = {
     usedIn:
       "Featured wedding — the opening image, beside the introduction copy",
     alt: "Ceremony and reception design for a Nefeera wedding",
+    altAr: "تصميم الكوشة والاستقبال في فرح من تنسيق نفيرة",
   },
   "/assets/images/case-02.webp": {
     kind: "image",
@@ -356,6 +353,7 @@ export const assetSpecs = {
     usedIn:
       "Featured wedding — first image in the row of three",
     alt: "Table and place setting detail",
+    altAr: "تفصيلة من تنسيق الطاولة والأماكن",
   },
   "/assets/images/case-03.webp": {
     kind: "image",
@@ -366,6 +364,7 @@ export const assetSpecs = {
     usedIn:
       "Featured wedding — second image in the row of three",
     alt: "Floral installation detail",
+    altAr: "تفصيلة من تنسيق الورد",
   },
   "/assets/images/case-04.webp": {
     kind: "image",
@@ -376,6 +375,7 @@ export const assetSpecs = {
     usedIn:
       "Featured wedding — third image in the row of three",
     alt: "Evening light across the reception",
+    altAr: "إضاءة المساء في قاعة الاستقبال",
   },
 
   // ---- Gallery -------------------------------------------------------------
@@ -390,7 +390,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 1, first image",
-    alt: "Wedding detail — gallery image 1",
+    alt: "Wedding detail, gallery image 1",
+    altAr: "تفصيلة من فرح، صورة المعرض 1",
   },
   "/assets/images/gallery-02.webp": {
     kind: "image",
@@ -400,7 +401,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 1, second image",
-    alt: "Wedding detail — gallery image 2",
+    alt: "Wedding detail, gallery image 2",
+    altAr: "تفصيلة من فرح، صورة المعرض 2",
   },
   "/assets/images/gallery-03.webp": {
     kind: "image",
@@ -410,7 +412,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 1, third image (tall)",
-    alt: "Wedding detail — gallery image 3",
+    alt: "Wedding detail, gallery image 3",
+    altAr: "تفصيلة من فرح، صورة المعرض 3",
   },
   "/assets/images/gallery-04.webp": {
     kind: "image",
@@ -420,7 +423,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 2, first image (tall)",
-    alt: "Wedding detail — gallery image 4",
+    alt: "Wedding detail, gallery image 4",
+    altAr: "تفصيلة من فرح، صورة المعرض 4",
   },
   "/assets/images/gallery-05.webp": {
     kind: "image",
@@ -430,7 +434,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 2, second image (tall)",
-    alt: "Wedding detail — gallery image 5",
+    alt: "Wedding detail, gallery image 5",
+    altAr: "تفصيلة من فرح، صورة المعرض 5",
   },
   "/assets/images/gallery-06.webp": {
     kind: "image",
@@ -440,7 +445,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 2, third image",
-    alt: "Wedding detail — gallery image 6",
+    alt: "Wedding detail, gallery image 6",
+    altAr: "تفصيلة من فرح، صورة المعرض 6",
   },
   "/assets/images/gallery-07.webp": {
     kind: "image",
@@ -450,7 +456,8 @@ export const assetSpecs = {
     maxKB: 400,
     usedIn:
       "Gallery — column 3, first image (tall)",
-    alt: "Wedding detail — gallery image 7",
+    alt: "Wedding detail, gallery image 7",
+    altAr: "تفصيلة من فرح، صورة المعرض 7",
   },
 };
 
@@ -491,3 +498,19 @@ export function getAssetRequirementLabel(src) {
 }
 
 export default content;
+
+/**
+ * wa.me link with a prefilled opener, or null while no number is set, so
+ * every button can fall back to its "not available yet" state.
+ */
+export function buildWhatsAppUrl(message) {
+  const digits = String(config.whatsapp || "").replace(/\D/g, "");
+  if (!digits) return null;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+/** Alt text for a slot in the active language, falling back to English. */
+export function getAssetAlt(src, language) {
+  const spec = getAssetSpec(src);
+  return (language === "ar" ? spec.altAr : spec.alt) || spec.alt || "";
+}

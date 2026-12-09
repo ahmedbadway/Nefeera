@@ -45,7 +45,7 @@ export default function WhatsAppFloat() {
 
   return (
     <AnimatePresence>
-      {visible ? (
+      {visible && contact.whatsappUrl ? (
         <motion.a
           href={contact.whatsappUrl}
           target="_blank"

@@ -124,7 +124,7 @@ export default function Logo({
   const scale = SIZES[size] || SIZES.md;
   const palette = COLORS[color] || COLORS.dark;
 
-  const accessibleName = `${brand.name} — ${brand.subline}, ${brand.discipline}`;
+  const accessibleName = brand.logoLabel;
 
   // A real logo file was found: it replaces the whole drawn lockup. The inline
   // variant caps the height lower — it has one line of pill to live in.
