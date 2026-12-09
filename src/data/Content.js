@@ -42,6 +42,9 @@ export const content = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     languageLabel: "Language",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
+    homeLabel: "Nefeera, back to top",
     items: [
       { id: "about", label: "About", href: "#about" },
       { id: "featured", label: "Featured", href: "#featured" },

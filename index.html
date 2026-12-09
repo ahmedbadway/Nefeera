@@ -11,7 +11,36 @@
     />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FAF9F4" />
+    <meta name="theme-color" content="#FAF9F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151B17" media="(prefers-color-scheme: dark)" />
+
+    <!--
+      Picks the theme BEFORE the stylesheet paints, so a dark-mode visitor
+      never sees a white flash. Order: saved choice, then defaultTheme from
+      src/data/Config.js (written in at build time, see vite.config.js), then
+      the device setting. src/utils/UseTheme.js takes over after load.
+    -->
+    <script>
+      (function () {
+        var fallback = "%NEFEERA_DEFAULT_THEME%";
+        var theme = null;
+        var source = "stored";
+        try {
+          theme = localStorage.getItem("nefeera:theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          if (fallback === "light" || fallback === "dark") {
+            theme = fallback;
+            source = "config";
+          } else {
+            theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            source = "system";
+          }
+        }
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themeSource = source;
+      })();
+    </script>
 
     <!--
       Open Graph URLs must be absolute — Facebook, WhatsApp, and X fetch them

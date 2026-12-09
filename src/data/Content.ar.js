@@ -43,6 +43,9 @@ const arabic = {
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
     languageLabel: "اللغة",
+    themeToDark: "التبديل إلى الوضع الداكن",
+    themeToLight: "التبديل إلى الوضع الفاتح",
+    homeLabel: "نفيرة، العودة لأعلى الصفحة",
     items: [
       { id: "about", label: "عن نفيرة", href: "#about" },
       { id: "featured", label: "فرح مختار", href: "#featured" },

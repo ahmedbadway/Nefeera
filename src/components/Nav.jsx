@@ -9,6 +9,7 @@ import {
 import { useContent } from "../utils/UseLanguage.js";
 import Button from "./Button.jsx";
 import LanguageToggle from "./LanguageToggle.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import Logo from "./Logo.jsx";
 import { MenuIcon, CloseIcon, WhatsAppIcon } from "./Icons.jsx";
 
@@ -34,7 +35,6 @@ import { MenuIcon, CloseIcon, WhatsAppIcon } from "./Icons.jsx";
  * planned Arabic RTL pass is a direction flip with no layout rewrite.
  */
 export default function Nav() {
-  const content = useContent();
   const { nav, contact } = useContent();
   const prefersReducedMotion = useReducedMotion();
 
@@ -105,13 +105,14 @@ export default function Nav() {
           <a
             href="#hero"
             className="pressable inline-flex shrink-0"
-            aria-label={`${content.brand.name} — home`}
+            aria-label={nav.homeLabel}
           >
             <Logo variant="inline" size="xs" color="dark" />
           </a>
 
           <div className="flex items-center gap-2">
             <LanguageToggle variant="pill" />
+            <ThemeToggle variant="pill" />
 
             <button
               ref={menuButtonRef}
@@ -146,6 +147,8 @@ export default function Nav() {
                 <Logo variant="inline" size="xs" color="dark" />
                 <div className="flex items-center gap-2">
                   <LanguageToggle variant="pill" />
+                  <ThemeToggle variant="pill" />
+            <ThemeToggle variant="pill" />
                   <button
                     ref={closeButtonRef}
                     type="button"

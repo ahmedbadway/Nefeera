@@ -137,7 +137,7 @@ export default function Lightbox({ images, index, onClose, onNavigate }) {
           /* 95, not 92: Tailwind only generates opacity modifiers from its own
              scale, so `bg-ink/92` compiled to nothing at all and the dialog
              spent a release with a fully transparent backdrop. */
-          className="fixed inset-0 z-[70] flex flex-col bg-ink/95 backdrop-blur-sm"
+          className="ink-context fixed inset-0 z-[70] flex flex-col bg-ink/95 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -1,6 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
+  // Dark mode is driven by data-theme on <html> (see src/utils/UseTheme.js).
+  // Colors switch through the CSS variables in Theme.css, so components need
+  // no dark: variants; this keeps `dark:` available for the rare exception.
+  darkMode: ["selector", '[data-theme="dark"]'],
   future: {
     // Wraps every `hover:` utility in `@media (hover: hover) and (pointer: fine)`.
     // Without this, tapping on a phone latches the hover state — the "sticky
