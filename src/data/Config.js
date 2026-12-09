@@ -41,6 +41,11 @@ export const config = {
   // Language on a visitor's first visit: "ar", "en", or "auto" (follows the device)
   defaultLanguage: "auto",
 
+  // شكل الموقع لأول زيارة: "light" فاتح، "dark" غامق، "system" حسب إعدادات موبايل الزائر
+  // Theme on a visitor's first visit: "light", "dark", or "system" (follows the device)
+  // الزائر يقدر يغيّره بالزرار اللي جنب اللغة | Visitors can still switch with the button
+  defaultTheme: "system",
+
   /**
    * آراء العملاء | Client reviews
    *

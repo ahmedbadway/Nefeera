@@ -2,6 +2,7 @@ import { rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { config as clientConfig } from "./src/data/Config.js";
 
 export default defineConfig({
   // GitHub Pages serves a project repo from https://<user>.github.io/Nefeera/,
@@ -11,7 +12,7 @@ export default defineConfig({
   // Runtime asset paths from Content.js are joined to this at render time by
   // src/utils/ResolveAssetPath.js.
   base: process.env.BASE_PATH || "/Nefeera/",
-  plugins: [react(), stripRepoOnlyFiles()],
+  plugins: [react(), injectDefaultTheme(), stripRepoOnlyFiles()],
   build: {
     outDir: "dist",
     assetsInlineLimit: 0,
@@ -24,6 +25,22 @@ export default defineConfig({
     },
   },
 });
+
+/**
+ * Writes `defaultTheme` from src/data/Config.js into the no-flash theme script
+ * in index.html, so the client's choice applies from the very first paint.
+ */
+function injectDefaultTheme() {
+  return {
+    name: "inject-default-theme",
+    transformIndexHtml(html) {
+      const theme = ["light", "dark"].includes(clientConfig.defaultTheme)
+        ? clientConfig.defaultTheme
+        : "system";
+      return html.replace("%NEFEERA_DEFAULT_THEME%", theme);
+    },
+  };
+}
 
 /**
  * public/ is copied into dist/ wholesale, but some of it is for the repo only:

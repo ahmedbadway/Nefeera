@@ -20,7 +20,14 @@
  * component syntax above, so a broken one would be worse than none.
  */
 
-:root {
+/* LIGHT PALETTE.
+   The same block is re-applied, in dark mode, inside the surfaces that are
+   dark BY DESIGN in both themes: the ink panels (.glass-dark: contact and
+   footer), the lightbox, and the hero copy while it sits over footage
+   (.ink-context). There, "warm-white" means light text on a dark ground in
+   either theme, so those surfaces look exactly the same in dark mode. */
+:root,
+[data-theme="dark"] :is(.ink-context, .glass-dark, .glass-pill-dark) {
   /* Bare OKLCH components — consumed by Tailwind with an alpha channel. */
   --warm-white: 98.15% 0.0067 97.35; /* #FAF9F4 — base, glass fills, text on dark glass */
   --sage-mist: 93.85% 0.0160 130.42; /* #E7EDE2 — placeholder fields, tint washes */
@@ -45,6 +52,13 @@
   --color-champagne: oklch(var(--champagne));
   --color-champagne-deep: oklch(var(--champagne-deep));
 
+  /* Shadow tint. Separate from --ink so shadows stay dark when ink turns
+     light in dark mode (a light shadow would read as a glow). */
+  --shadow: 29.04% 0.0165 156.05;
+  --color-shadow: oklch(var(--shadow));
+}
+
+:root {
   /* Glass controls. Backdrop blur cost scales with radius × area, and every
      panel on this site blurs a playing video — keep radii capped, and drop
      them further on phones where the GPU budget is a fraction of desktop. */
@@ -87,4 +101,31 @@
 :root:lang(ar) {
   --font-display: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
   --font-body: Tajawal, "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+/* DARK PALETTE.
+   Same roles, same names, so every component reads its colors unchanged:
+   warm-white stays "the surface", ink stays "the text". The page becomes a
+   deep green-black with warm off-white type; sage and champagne keep the
+   brand recognizable. Contrast, text on its own surface:
+     ink        on warm-white   15.0:1
+     ink-muted  on warm-white    8.4:1
+     sage-deep  on warm-white    9.3:1
+     champagne-deep on warm-white 9.0:1
+   The veil over the film is heavier than in light mode (0.5 against 0.32)
+   so light text on dark glass holds AA even over the brightest footage. */
+[data-theme="dark"] {
+  --warm-white: 21.5% 0.0130 156; /* surface, glass fills */
+  --sage-mist: 27% 0.0180 150; /* tint washes, placeholder fields */
+  --sage: 42% 0.0300 140; /* decorative sage */
+  --sage-deep: 82% 0.0450 138; /* accent-colored text */
+  --ink: 94.5% 0.0090 97; /* primary text, primary button fill */
+  --ink-muted: 79% 0.0160 140; /* secondary text */
+  --champagne: 70% 0.0600 86.5; /* hairlines and rules */
+  --champagne-deep: 82% 0.0600 86.5; /* champagne as text */
+  --shadow: 8% 0.0100 156;
+
+  --backdrop-veil: 0.5;
+
+  color-scheme: dark;
 }

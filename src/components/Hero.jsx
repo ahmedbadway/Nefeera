@@ -32,9 +32,11 @@ export default function Hero() {
   const { hasDarkMedia } = useHeroMedia();
 
   return (
+    // Over footage the hero is a dark surface in both themes: .ink-context
+    // keeps its light-on-dark tokens when the page is in dark mode.
     <section
       id="hero"
-      className="relative min-h-[100svh]"
+      className={`relative min-h-[100svh] ${hasDarkMedia ? "ink-context" : ""}`}
       aria-label={hero.headline}
     >
       {/* Scrim. Only meaningful over real footage — over the placeholder field
