@@ -1,3 +1,5 @@
+import { rmSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -9,9 +11,40 @@ export default defineConfig({
   // Runtime asset paths from Content.js are joined to this at render time by
   // src/utils/ResolveAssetPath.js.
   base: process.env.BASE_PATH || "/Nefeera/",
-  plugins: [react()],
+  plugins: [react(), stripRepoOnlyFiles()],
   build: {
     outDir: "dist",
     assetsInlineLimit: 0,
+    rollupOptions: {
+      // 404.html is what GitHub Pages serves for any missing path.
+      input: {
+        main: resolve(import.meta.dirname, "index.html"),
+        notFound: resolve(import.meta.dirname, "404.html"),
+      },
+    },
   },
 });
+
+/**
+ * public/ is copied into dist/ wholesale, but some of it is for the repo only:
+ * the upload guide and the reference placeholder SVGs are read on GitHub, never
+ * by the site (placeholders are drawn inline at runtime by PlaceholderSvg.js).
+ * Deleting them after the build keeps them out of the published site.
+ */
+function stripRepoOnlyFiles() {
+  const repoOnly = [
+    "assets/README.md",
+    "assets/placeholders",
+    "assets/images/.gitkeep",
+    "assets/video/.gitkeep",
+  ];
+  return {
+    name: "strip-repo-only-files",
+    apply: "build",
+    closeBundle() {
+      for (const path of repoOnly) {
+        rmSync(resolve(import.meta.dirname, "dist", path), { recursive: true, force: true });
+      }
+    },
+  };
+}
