@@ -29,7 +29,7 @@
 ---
 
 ## 🎨 Brand
-- **Logo:** provided as `public/assets/images/logo.png` (no SVG yet; site also has a drawn Latin wordmark fallback in `Logo.jsx`)
+- **Logo:** provided as `public/image/logo.png` (no SVG yet; site also has a drawn Latin wordmark fallback in `Logo.jsx`)
 - **Brand colors (current palette, light only):**
   - warm white `#FAF9F4` (base)
   - sage mist `#E7EDE2`, sage `#C7D4C0` (decorative), sage deep `#4E5F52` (accent text)
@@ -63,7 +63,7 @@
 ## 🖼️ Images & Media
 - **Photos:** Real files present for every slot (about portrait, 4 case images, 7 gallery, hero poster, share image `hero-share.jpg`)
 - **Videos:** Hero background film `public/assets/video/hero.mp4`
-- **Who uploads images later:** Client via GitHub web UI (per `public/assets/README.md`)
+- **Who uploads images later:** Client via GitHub web UI (Arabic guide in `public/image/README.md`; build converts to WebP)
 - **Client's GitHub username (if he uploads):**
 
 ---

@@ -72,6 +72,14 @@ export default function Asset({
   const resolvedAlt = alt ?? getAssetAlt(src, language);
 
   const hasSource = Boolean(src);
+
+  // The build (scripts/ConvertImages.mjs) writes a phone-sized "-800" copy next
+  // to every converted photo. Offer it when the slot is wider than that and
+  // the caller says how wide the image renders; otherwise one file is enough.
+  const srcSet =
+    sizes && /^\/assets\/images\/.+\.webp$/.test(src || "") && (spec.w || 0) > 800
+      ? `${resolveAssetPath(src.replace(/\.webp$/, "-800.webp"))} 800w, ${resolveAssetPath(src)} ${spec.w}w`
+      : undefined;
   const isMissing = !hasSource || status === "error";
 
   const placeholderMarkup = useMemo(
@@ -107,8 +115,9 @@ export default function Asset({
           // `src` stays logical for the assetSpecs lookups above; only the URL
           // handed to the browser is joined to the deployment base.
           src={resolveAssetPath(src)}
+          srcSet={srcSet}
           alt={resolvedAlt}
-          sizes={sizes}
+          sizes={srcSet ? sizes : undefined}
           width={spec.w || undefined}
           height={spec.h || undefined}
           loading={priority ? "eager" : "lazy"}

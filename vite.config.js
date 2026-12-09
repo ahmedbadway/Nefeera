@@ -44,15 +44,16 @@ function injectDefaultTheme() {
 
 /**
  * public/ is copied into dist/ wholesale, but some of it is for the repo only:
- * the upload guide and the reference placeholder SVGs are read on GitHub, never
- * by the site (placeholders are drawn inline at runtime by PlaceholderSvg.js).
+ *   - public/image/: the client's original uploads and the Arabic upload
+ *     guide. The site serves the converted copies in assets/images/ instead.
+ *   - the reference placeholder SVGs, read on GitHub, never by the site
+ *     (placeholders are drawn inline at runtime by PlaceholderSvg.js).
  * Deleting them after the build keeps them out of the published site.
  */
 function stripRepoOnlyFiles() {
   const repoOnly = [
-    "assets/README.md",
+    "image",
     "assets/placeholders",
-    "assets/images/.gitkeep",
     "assets/video/.gitkeep",
   ];
   return {
