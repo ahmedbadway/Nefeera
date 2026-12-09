@@ -18,6 +18,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -40,7 +42,7 @@ jobs:
       - name: Build
         run: npm run build
 
-      # public/assets/placeholders/*.svg and public/assets/README.md are both
+      # public/assets/placeholders/*.svg and public/image/README.md are both
       # generated from `assetSpecs` in src/data/Content.js. If someone changes a
       # slot's dimensions without regenerating, the upload instructions would
       # start telling the client the wrong pixel size. Regenerating and checking
@@ -48,11 +50,11 @@ jobs:
       - name: Check generated assets are in sync with Content.js
         run: |
           npm run assets
-          if ! git diff --quiet -- public/assets; then
-            echo "::error::public/assets is out of sync with assetSpecs in src/data/Content.js."
+          if ! git diff --quiet -- public/assets/placeholders public/image/README.md; then
+            echo "::error::Placeholders or the upload guide are out of sync with assetSpecs in src/data/Content.js."
             echo "Run 'npm run assets' locally and commit the result."
-            git diff --stat -- public/assets
-            git diff -- public/assets
+            git diff --stat -- public/assets/placeholders public/image/README.md
+            git diff -- public/assets/placeholders public/image/README.md
             exit 1
           fi
           echo "Placeholders and upload README match the specs."
@@ -65,6 +67,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
