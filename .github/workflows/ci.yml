@@ -56,7 +56,9 @@ jobs:
 
   verify-assets:
     name: Asset-swap verification
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: ubuntu-latest moved to 26.04 and the pinned
+    # playwright@1.56.1 below has no Chromium build for it. Move both together.
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
