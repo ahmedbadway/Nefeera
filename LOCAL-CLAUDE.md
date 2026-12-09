@@ -1,25 +1,26 @@
-# Project: [Project Name]
+# Project: Nefeera
 
-> Project brief for this client. Fill what you know; leave the rest empty.
+> Project brief for this client. Filled from the code and page content on 2026-12-09.
+> Empty fields = not known yet. Do not guess them; ask Ahmed.
 > Claude reads this after CLAUDE.md. Anything written here wins over CLAUDE.md for this project.
 
 ---
 
 ## 👤 Client
-- **Name (Arabic / English):**
-- **Field:** (e.g. dental clinic, perfume brand, interior studio)
-- **City:**
+- **Name (Arabic / English):** نفيرة / Nefeera, by Yomna El Hadad (يمنى الحداد)
+- **Field:** Wedding planning and design (full planning, design direction, day-of production)
+- **City:** Cairo, works across Egypt (site copy: "Based in Cairo, working nationwide")
 - **Years of experience:**
-- **Target audience:** (who visits the site, age, what they want)
-- **What makes them different:** (1-2 lines)
+- **Target audience:** Couples planning a wedding in Egypt (from site copy)
+- **What makes them different:** Takes a small number of weddings each season; Yomna plans and designs each one personally, end to end, with one design direction set early
 
 ---
 
 ## 📱 Contact & Social
-- **WhatsApp (international, digits only, e.g. 201001234567):**
+- **WhatsApp (international, digits only, e.g. 201001234567):** 201278765948 (shown as +20 127 876 5948)
 - **Phone:**
-- **Email:**
-- **Instagram:**
+- **Email:** (code holds `EMAIL_PLACEHOLDER`; the email row is hidden until a real address is set)
+- **Instagram:** https://www.instagram.com/byyomnaelhadad (@byyomnaelhadad)
 - **TikTok:**
 - **Facebook:**
 - **Google Maps link / address:**
@@ -28,14 +29,18 @@
 ---
 
 ## 🎨 Brand
-- **Logo:** provided / needs design
-- **Brand colors:** (hex if known, or "pick for me")
-- **Vibe:** (e.g. premium, friendly, medical, luxury, playful)
-- **Design direction:** auto / soft / minimalist / brutalist / awwwards
-- **Motion level:** minimal / medium / rich
-- **Default language on first visit:** ar / en
-- **Default theme on first visit:** system / light / dark
-- **Fonts:** (leave empty to let Claude pick an Arabic + Latin pair)
+- **Logo:** provided as `public/assets/images/logo.png` (no SVG yet; site also has a drawn Latin wordmark fallback in `Logo.jsx`)
+- **Brand colors (current palette, light only):**
+  - warm white `#FAF9F4` (base)
+  - sage mist `#E7EDE2`, sage `#C7D4C0` (decorative), sage deep `#4E5F52` (accent text)
+  - ink `#252E28` (text, dark panels), ink muted `#5A665C`
+  - champagne `#D9C69C` (hairlines, decoration), champagne deep `#7A683F` (text-grade)
+- **Vibe:** Not stated by the client. Current build: calm, editorial, glass panels over a full-page wedding film
+- **Design direction:** Not chosen by the client. Current build reads as Soft (glass, large radii)
+- **Motion level:** Not stated. Current build: background hero film + Motion reveals
+- **Default language on first visit:** Not stated. Code follows the browser (Arabic browser → ar, else en)
+- **Default theme on first visit:** Not stated (site has no dark mode yet)
+- **Fonts (current):** Latin: Italiana (display) + Outfit (body). Arabic: Reem Kufi (display) + Tajawal (body). Loaded from Google Fonts, not self-hosted
 - **Reference sites he likes:**
 - **Things he does NOT want:**
 
@@ -44,31 +49,33 @@
 ---
 
 ## 📄 Pages & Content
-- **Pages:** (e.g. Home, About, Services, Gallery, Contact)
-- **Main CTA:** (e.g. Book on WhatsApp, Call, Order)
-- **Contact method:** WhatsApp button / EmailJS form / both
-- **Services or products:** (list, with prices if shown)
-- **Copy (text):** provided by client / Claude writes it (Arabic + English)
-- **Testimonials:** provided / not needed
-- **Gallery / portfolio items:** (how many, which categories)
+- **Pages:** One page. Sections: Hero, About (Yomna), Featured wedding, Process (4 steps), Gallery (+ lightbox), Testimonials, Contact, Footer
+- **Main CTA:** "Start a conversation" / "ابدأ الحديث" → WhatsApp (prefilled message, Arabic or English per language)
+- **Contact method:** WhatsApp button (+ floating WhatsApp button, Instagram link)
+- **Services or products:** Full wedding planning, design direction, day-of production. No prices on the site
+- **Copy (text):** English written; Arabic is a first-pass draft flagged for Ahmed/Yomna to review
+- **Testimonials:** None yet. 3 visible "to be added" placeholders; must be real, permissioned quotes before launch
+- **Featured wedding details (couple, venue, date):** None yet. Section shows "details to be added"
+- **Gallery / portfolio items:** 7 gallery images + 4 featured-wedding images
 
 ---
 
 ## 🖼️ Images & Media
-- **Photos:** provided / placeholders until client uploads
-- **Videos:** provided / not needed (hero video? yes / no)
-- **Who uploads images later:** client (GitHub collaborator) / me
+- **Photos:** Real files present for every slot (about portrait, 4 case images, 7 gallery, hero poster, share image `hero-share.jpg`)
+- **Videos:** Hero background film `public/assets/video/hero.mp4`
+- **Who uploads images later:** Client via GitHub web UI (per `public/assets/README.md`)
 - **Client's GitHub username (if he uploads):**
 
 ---
 
 ## 🚀 Delivery
-- **Platform:** GitHub Pages / Vercel / Netlify
-- **Domain:** client's own (write it) / GitHub Pages link for now
-- **EmailJS:** yes / no
+- **Platform:** GitHub Pages (GitHub Actions workflow)
+- **Domain:** https://ahmedbadway.github.io/Nefeera/ for now (no CNAME)
+- **EmailJS:** no
 - **Deadline:**
 
 ---
 
 ## 💬 Notes
-(anything else about the client or the project)
+- Open before launch: real email, real testimonials, featured-wedding details, Arabic copy review by Yomna
+- The site uses its own asset system (`assetSpecs` in `src/data/Content.js`, generated SVG placeholders, `scripts/VerifyAssets.mjs` zero-layout-shift test in CI). See the audit PR for the plan to merge it with the Client Image System
