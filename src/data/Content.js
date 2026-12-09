@@ -227,7 +227,6 @@ export const content = {
        * Cut from the film itself at 00:04 so the two never disagree.
        */
       heroPoster: "/assets/images/hero-poster.webp",
-      logoSvg: "/assets/images/logo.svg",
       logoPng: "/assets/images/logo.png",
       aboutYomna: "/assets/images/about-yomna.webp",
     },
@@ -306,16 +305,6 @@ export const assetSpecs = {
   },
 
   // ---- Logo ----------------------------------------------------------------
-  "/assets/images/logo.svg": {
-    kind: "logo",
-    w: null,
-    h: null,
-    ratio: "auto",
-    maxKB: 20,
-    usedIn: "Header, footer, and favicon — preferred format. Overrides the drawn logo everywhere at once.",
-    alt: "Nefeera, wedding planning and design by Yomna El Hadad",
-    altAr: "نفيرة، تنسيق وتصميم أفراح بإشراف يمنى الحداد",
-  },
   "/assets/images/logo.png": {
     usedInAr: "اللوجو في أعلى الموقع وفي آخره. لازم خلفيته شفافة",
     kind: "logo",
@@ -323,7 +312,7 @@ export const assetSpecs = {
     h: null,
     ratio: "auto",
     maxKB: 200,
-    usedIn: "Header and footer — fallback if you only have a raster logo. Must have a transparent background.",
+    usedIn: "Header and footer. Overrides the drawn logo everywhere at once. Must have a transparent background.",
     alt: "Nefeera, wedding planning and design by Yomna El Hadad",
     altAr: "نفيرة، تنسيق وتصميم أفراح بإشراف يمنى الحداد",
   },

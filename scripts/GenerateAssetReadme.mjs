@@ -49,10 +49,10 @@ function sizeOf(spec) {
   return "أي مقاس";
 }
 
-// Photos the client uploads into public/image/. The vector logo slot is left
-// out: the converter only reads photos, so the PNG is the logo they upload.
+// Photos the client uploads into public/image/ (the logo is one of them, as a
+// PNG: the converter only reads raster images).
 const imageRows = Object.entries(assetSpecs)
-  .filter(([src, spec]) => spec.kind !== "video" && !src.endsWith(".svg"))
+  .filter(([, spec]) => spec.kind !== "video")
   .map(
     ([src, spec]) =>
       // The logo needs a transparent background, which JPG cannot hold.
